@@ -118,6 +118,13 @@ function Navbar() {
                     >
                       Profile
                     </Link>
+                    <Link
+                      to={currentUser.role === "admin" ? "/admin/payments" : "/payments"}
+                      className="block px-4 py-2 text-sm hover:bg-gray-100"
+                      onClick={() => setDropdownOpen(false)}
+                    >
+                      Payments
+                    </Link>
                     <button
                       className="block w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-gray-100"
                       onClick={handleLogout}
@@ -172,6 +179,9 @@ function Navbar() {
               <>
                 <Link to="/profile" className="text-lg font-medium hover:text-blue-600" onClick={() => setMenuOpen(false)}>
                   Profile
+                </Link>
+                <Link to="/payments" className="text-lg font-medium hover:text-blue-600" onClick={() => setMenuOpen(false)}>
+                  Payments
                 </Link>
                 <button className="text-red-500 font-medium hover:text-red-700" onClick={handleLogout}>
                   Logout

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaYoutube, FaGlobe } from "react-icons/fa";
 import devdojo from "../assets/DevDojo.png";
 
 function Footer() {
@@ -28,6 +28,16 @@ function Footer() {
               </Link>
             </li>
             <li>
+              <Link to="/exams" className="hover:text-blue-400 transition duration-300">
+                📝 Exams
+              </Link>
+            </li>
+            <li>
+              <Link to="/payments" className="hover:text-blue-400 transition duration-300">
+                💳 Payments
+              </Link>
+            </li>
+            <li>
               <Link to="/about-us" className="hover:text-blue-400 transition duration-300">
                 ℹ️ About Us
               </Link>
@@ -47,20 +57,42 @@ function Footer() {
 
         {/* Social Media */}
         <div className="text-center md:text-left">
-          <h3 className="font-semibold text-lg text-white">Follow Us</h3>
+          <h3 className="font-semibold text-lg text-white">Connect & Source</h3>
           <div className="flex justify-center md:justify-start space-x-4 mt-3">
-            <a href="#" className="hover:text-blue-500 transition duration-300">
-              <FaFacebook size={28} />
+            <a
+              href="https://github.com/ankitpareek4955/Learning-Management-System"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="GitHub Repository"
+              className="hover:text-white transition duration-300"
+            >
+              <FaGithub size={28} />
             </a>
-            <a href="#" className="hover:text-sky-400 transition duration-300">
-              <FaTwitter size={28} />
-            </a>
-            <a href="#" className="hover:text-pink-500 transition duration-300">
-              <FaInstagram size={28} />
-            </a>
-            <a href="#" className="hover:text-blue-600 transition duration-300">
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LinkedIn"
+              className="hover:text-blue-500 transition duration-300"
+            >
               <FaLinkedin size={28} />
             </a>
+            <a
+              href="https://www.youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="YouTube Courses"
+              className="hover:text-red-500 transition duration-300"
+            >
+              <FaYoutube size={28} />
+            </a>
+            <Link
+              to="/courses"
+              title="Explore Courses"
+              className="hover:text-blue-400 transition duration-300"
+            >
+              <FaGlobe size={28} />
+            </Link>
           </div>
         </div>
       </div>

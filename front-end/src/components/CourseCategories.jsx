@@ -1,5 +1,6 @@
 import { useState } from "react";
 import React from "react";
+import { Link } from "react-router-dom";
 
 export default function CourseCategories() {
   const courses = {
@@ -130,6 +131,12 @@ export default function CourseCategories() {
         <div className="mt-10 p-6 bg-white rounded-xl shadow-lg border border-gray-200">
           <h2 className="text-3xl font-semibold text-blue-600">{selectedCourse} Course</h2>
           <p className="mt-3 text-lg text-gray-700">{courses[selectedCourse].description}</p>
+          <Link
+            to={`/courses?query=${encodeURIComponent(selectedCourse)}`}
+            className="inline-block mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm font-semibold"
+          >
+            Browse {selectedCourse} Courses →
+          </Link>
 
           {/* Syllabus Modules */}
           <div className="mt-6 space-y-6">

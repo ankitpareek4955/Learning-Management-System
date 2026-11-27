@@ -190,6 +190,14 @@ const Profile = () => {
                 <EnrolledCourses enrolledCourses={enrolledCourses} />
               </div>
             )}
+            <div className="mt-4">
+              <Link
+                to="/payments"
+                className="inline-block px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm font-medium"
+              >
+                💳 View Payment History
+              </Link>
+            </div>
           </motion.div>
         )}
 
@@ -205,8 +213,32 @@ const Profile = () => {
               {currentUser.professionalTitle && <p><strong>Title:</strong> {currentUser.professionalTitle}</p>}
               {currentUser.totalExperience && <p><strong>Experience:</strong> {currentUser.totalExperience} years</p>}
               {currentUser.careerDescription && <p><strong>Career:</strong> {currentUser.careerDescription}</p>}
-              {currentUser.socialLinks?.linkedIn && <p><strong>LinkedIn:</strong> {currentUser.socialLinks.linkedIn}</p>}
-              {currentUser.socialLinks?.github && <p><strong>Github:</strong> {currentUser.socialLinks.github}</p>}
+              {currentUser.socialLinks?.linkedIn && (
+                <p>
+                  <strong>LinkedIn:</strong>{" "}
+                  <a
+                    href={currentUser.socialLinks.linkedIn}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    {currentUser.socialLinks.linkedIn}
+                  </a>
+                </p>
+              )}
+              {currentUser.socialLinks?.github && (
+                <p>
+                  <strong>Github:</strong>{" "}
+                  <a
+                    href={currentUser.socialLinks.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    {currentUser.socialLinks.github}
+                  </a>
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">

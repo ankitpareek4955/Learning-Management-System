@@ -8,6 +8,7 @@ const examRoutes = require('./routes/examRoutes');
 const connectDB = require("./config/db"); 
 const contactRoutes = require('./routes/contactRoutes');
 const adminRoutes = require("./routes/adminRoutes");  // Add this line
+const paymentRoutes = require("./routes/paymentRoutes");
 
 
 
@@ -55,6 +56,7 @@ app.use('/api/exams', examRoutes);
 app.use('/api/contact', contactRoutes);
 // Add Admin Routes
 app.use("/api/admin", adminRoutes);
+app.use("/api/payments", paymentRoutes);
 
 // Start Server
 const PORT = process.env.PORT || 5000;

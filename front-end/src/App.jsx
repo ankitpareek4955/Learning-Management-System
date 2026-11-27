@@ -34,6 +34,7 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard.jsx"));
 const AllCourses = lazy(() => import("./components/AllCourses.jsx"));
 const TrainerExams = lazy(() => import("./components/TrainerExams.jsx"));
 const TrainerCourses = lazy(() => import("./components/TrainerCourses.jsx"));
+const PaymentsPage = lazy(() => import("./pages/PaymentsPage.jsx"));
 
 // Full-Page Loading Screen
 const LoadingScreen = () => (
@@ -89,10 +90,8 @@ function App() {
           <Route path="/trainer-courses" element={<TrainerCourses />} /> 
           <Route path="/exams/edit/:examId" element={<EditExam />} /> 
           <Route path="/admin/exams" element={<AdminExamList />} /> 
-          <Route
-            path="/admin/payments"
-            element={<ComingSoon title="Payments" description="Payment history and course revenue tracking is coming soon." />}
-          />
+          <Route path="/payments" element={<PaymentsPage />} />
+          <Route path="/admin/payments" element={<PaymentsPage adminMode={true} />} />
           <Route
             path="/admin/reports"
             element={<ComingSoon title="Reports & Analytics" description="Platform-wide analytics and reporting is coming soon." />}

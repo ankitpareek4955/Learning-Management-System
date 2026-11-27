@@ -3,6 +3,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCourseById, enrollCourse, getEnrolledCourses } from "../redux/courseSlice";
 import LessonVideo from "../components/LessonVideo";
+import PaymentModal from "../components/PaymentModal";
+import { toast } from "react-toastify";
 
 const CourseDetails = () => {
   const { id } = useParams();
@@ -12,6 +14,7 @@ const CourseDetails = () => {
   const token = useSelector((state) => state.auth.token);
   const [showLessons, setShowLessons] = useState(false);
   const [expandedSyllabusIndex, setExpandedSyllabusIndex] = useState(null);
+  const [isPaymentOpen, setIsPaymentOpen] = useState(false);
 
   useEffect(() => {
     if (id) dispatch(fetchCourseById(id));
@@ -34,21 +37,26 @@ const CourseDetails = () => {
 
   const handleEnroll = async () => {
     if (!token) {
-      alert("Please login to enroll.");
+      toast.info("Please login to enroll in this course.");
       return;
     }
 
     if (isAlreadyEnrolled) {
-      alert("You are already enrolled in this course.");
+      toast.info("You are already enrolled in this course.");
+      return;
+    }
+
+    if ((Number(selectedCourse.price) || 0) > 0) {
+      setIsPaymentOpen(true);
       return;
     }
 
     try {
       await dispatch(enrollCourse(selectedCourse._id)).unwrap();
-
-      // ✅ Immediately update Redux state without needing a refresh
+      toast.success("Enrolled in course successfully!");
       dispatch(getEnrolledCourses());
     } catch (err) {
+      toast.error(typeof err === "string" ? err : "Enrollment failed.");
       console.error("Enrollment failed:", err);
     }
   };
@@ -115,7 +123,11 @@ const CourseDetails = () => {
                 disabled={loading}
                 className="bg-white text-blue-700 px-5 py-2 mt-2 font-bold border-2 border-white hover:bg-blue-500 hover:text-white transition-all duration-300"
               >
-                {loading ? "Enrolling..." : "Enroll Now"}
+                {loading
+                  ? "Enrolling..."
+                  : (Number(selectedCourse.price) || 0) > 0
+                  ? `Pay ₹${selectedCourse.price} & Enroll`
+                  : "Enroll for Free"}
               </button>
             )}
           </div>
@@ -247,6 +259,16 @@ const CourseDetails = () => {
           )}
         </div>
       </div>
+      <PaymentModal
+        course={selectedCourse}
+        token={token}
+        isOpen={isPaymentOpen}
+        onClose={() => setIsPaymentOpen(false)}
+        onSuccess={() => {
+          dispatch(getEnrolledCourses());
+          setShowLessons(true);
+        }}
+      />
     </div>
 
   );

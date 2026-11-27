@@ -377,9 +377,9 @@ const enrollCourse = async (req, res) => {
             return res.status(404).json({ success: false, message: "User not found" });
         }
 
-        // ✅ Check if user is a learner
-        if (user.role !== "learner") {
-            return res.status(403).json({ success: false, message: "Only learners can enroll in courses" });
+        // ✅ Check if user is allowed to enroll
+        if (!["learner", "trainer", "admin", "examinee"].includes(user.role)) {
+            return res.status(403).json({ success: false, message: "Only registered users can enroll in courses" });
         }
 
         // ✅ Check if already enrolled

@@ -57,29 +57,29 @@ const AdminDashboard = () => {
 
         {/* Dashboard Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-5 bg-white shadow rounded-lg flex items-center">
+          <Link to="/admin/usersList" className="p-5 bg-white shadow rounded-lg flex items-center hover:shadow-md transition">
             <FiUsers className="text-blue-500 text-3xl mr-3" />
             <div>
               <h3 className="text-lg font-semibold">Total Users</h3>
               <p className="text-2xl">{loading ? "..." : totalUsers}</p>
             </div>
-          </div>
+          </Link>
 
-          <div className="p-5 bg-white shadow rounded-lg flex items-center">
+          <Link to="/admin/coursesList" className="p-5 bg-white shadow rounded-lg flex items-center hover:shadow-md transition">
             <FiBook className="text-green-500 text-3xl mr-3" />
             <div>
               <h3 className="text-lg font-semibold">Total Courses</h3>
               <p className="text-2xl">{loading ? "..." : totalCourses}</p>
             </div>
-          </div>
+          </Link>
 
-          <div className="p-5 bg-white shadow rounded-lg flex items-center">
+          <Link to="/admin/exams" className="p-5 bg-white shadow rounded-lg flex items-center hover:shadow-md transition">
             <FiClipboard className="text-red-500 text-3xl mr-3" />
             <div>
               <h3 className="text-lg font-semibold">Total Exams</h3>
               <p className="text-2xl">{loading ? "..." : totalExams}</p>
             </div>
-          </div>
+          </Link>
         </div>
       </main>
     </div>

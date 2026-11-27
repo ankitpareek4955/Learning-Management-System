@@ -48,14 +48,14 @@ const Home = () => {
   }, [courses]);
 
   const icons = [
-    { src: html5, alt: "HTML5" },
-    { src: css3, alt: "CSS3" },
-    { src: javascript, alt: "JavaScript", bg: true },
-    { src: nodejs, alt: "Node.js" },
-    { src: python, alt: "Python" },
-    { src: react, alt: "React" },
-    { src: vue, alt: "Vue.js" },
-    { src: angular, alt: "Angular" },
+    { src: html5, alt: "HTML5", query: "HTML" },
+    { src: css3, alt: "CSS3", query: "CSS" },
+    { src: javascript, alt: "JavaScript", query: "JavaScript", bg: true },
+    { src: nodejs, alt: "Node.js", query: "Node.js" },
+    { src: python, alt: "Python", query: "Python" },
+    { src: react, alt: "React", query: "React" },
+    { src: vue, alt: "Vue.js", query: "Web Development" },
+    { src: angular, alt: "Angular", query: "TypeScript" },
   ];
 
   return (
@@ -121,20 +121,24 @@ const Home = () => {
       <section className="bg-white py-8">
         <div className="max-w-5xl mx-auto grid grid-cols-4 sm:grid-cols-5 md:grid-cols-8 gap-6 justify-items-center">
           {icons.map((icon, index) => (
-            <motion.div
+            <Link
               key={index}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="hover:scale-110 transition-transform"
-              title={icon.alt}
+              to={`/courses?query=${encodeURIComponent(icon.query)}`}
+              title={`Browse ${icon.alt} courses`}
             >
-              <img
-                src={icon.src}
-                alt={icon.alt}
-                className="w-12 md:w-14 opacity-80 hover:opacity-100 grayscale hover:grayscale-0 transition"
-              />
-            </motion.div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.1, duration: 0.5 }}
+                className="hover:scale-110 transition-transform cursor-pointer"
+              >
+                <img
+                  src={icon.src}
+                  alt={icon.alt}
+                  className="w-12 md:w-14 opacity-80 hover:opacity-100 grayscale hover:grayscale-0 transition"
+                />
+              </motion.div>
+            </Link>
           ))}
         </div>
       </section>

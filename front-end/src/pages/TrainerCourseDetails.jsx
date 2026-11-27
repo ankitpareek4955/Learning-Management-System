@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCourseById, getEnrolledCourses, deleteCourse } from "../redux/courseSlice";
 import UpdateCourseModal from "./UpdateCourseModal";
+import LessonVideo from "../components/LessonVideo";
 import { toast } from "react-toastify"
 
 const CourseDetails = () => {
@@ -70,19 +71,24 @@ const CourseDetails = () => {
             <p>
               <strong>Duration: </strong>{selectedCourse.duration} Hrs
             </p>
-            <p> <strong>Level: </strong> {selectedCourse.level || "Beginner"}</p>
+            <p> <strong>Level: </strong> {selectedCourse.courseLevel || selectedCourse.level || "Beginner"}</p>
           </div>
 
           {/* Prerequisites */}
-          {selectedCourse.prerequisites && (
+          {selectedCourse.prerequisites?.length > 0 && (
             <p className="text-sm mt-3">
-              <strong>Prerequisites:</strong> {selectedCourse.prerequisites}
+              <strong>Prerequisites:</strong>{" "}
+              {Array.isArray(selectedCourse.prerequisites)
+                ? selectedCourse.prerequisites.join(", ")
+                : selectedCourse.prerequisites}
             </p>
           )}
 
           {/* Pricing and Enrollment */}
           <div className="mt-4">
-            <div className="text-lg font-bold text-white">₹{selectedCourse.price || "449"}</div>
+            <div className="text-lg font-bold text-white">
+              {selectedCourse.price === 0 ? "Free" : `₹${selectedCourse.price || "449"}`}
+            </div>
 
           </div>
         </div>
@@ -145,11 +151,7 @@ const CourseDetails = () => {
 
                       {/* Video Player on the Left Side (Larger Size) */}
                       <div className="col-span-1 md:col-span-3 flex justify-center items-center">
-                        <video
-                          src={lesson.videoUrl}
-                          controls
-                          className="w-full md:w-[95%] h-auto max-w-[800px] rounded-md shadow-md"
-                        />
+                        <LessonVideo src={lesson.videoUrl} title={lesson.title} />
                       </div>
 
 

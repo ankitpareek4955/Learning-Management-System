@@ -35,9 +35,9 @@ const Home = () => {
 
   useEffect(() => {
     if (courses.length > 0) {
-      let index = 1;
+      let index = 0;
       setFeaturedCourse(courses[index]);
-      setAdditionalCourses(courses.slice(1, 7));
+      setAdditionalCourses(courses.slice(0, 6));
       const interval = setInterval(() => {
         index = (index + 1) % courses.length;
         setFeaturedCourse(courses[index]);
@@ -157,7 +157,7 @@ const Home = () => {
                 image={course.thumbnail}
                 category={course.category}
                 heading={course.title}
-                level={course.level}
+                level={course.courseLevel || course.level || "Beginner"}
                 duration={course.duration}
                 link={`/CourseDetails/${course._id}`}
               />

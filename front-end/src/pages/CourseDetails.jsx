@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCourseById, enrollCourse, getEnrolledCourses } from "../redux/courseSlice";
+import LessonVideo from "../components/LessonVideo";
 
 const CourseDetails = () => {
   const { id } = useParams();
@@ -86,19 +87,24 @@ const CourseDetails = () => {
             <p>
               <strong>Duration: </strong>{selectedCourse.duration} Hrs
             </p>
-            <p> <strong>Level: </strong> {selectedCourse.level || "Beginner"}</p>
+            <p> <strong>Level: </strong> {selectedCourse.courseLevel || selectedCourse.level || "Beginner"}</p>
           </div>
 
           {/* Prerequisites */}
-          {selectedCourse.prerequisites && (
+          {selectedCourse.prerequisites?.length > 0 && (
             <p className="text-sm mt-3">
-              <strong>Prerequisites:</strong> {selectedCourse.prerequisites}
+              <strong>Prerequisites:</strong>{" "}
+              {Array.isArray(selectedCourse.prerequisites)
+                ? selectedCourse.prerequisites.join(", ")
+                : selectedCourse.prerequisites}
             </p>
           )}
 
           {/* Pricing and Enrollment */}
           <div className="mt-4">
-            <div className="text-lg font-bold text-white">₹{selectedCourse.price || "449"}</div>
+            <div className="text-lg font-bold text-white">
+              {selectedCourse.price === 0 ? "Free" : `₹${selectedCourse.price || "449"}`}
+            </div>
             {isAlreadyEnrolled ? (
               <button className="bg-white text-blue-700 px-5 py-2 mt-2 font-bold border-2 border-white hover:bg-blue-500 hover:text-white cursor-not-allowed">
                 Already Enrolled
@@ -179,11 +185,7 @@ const CourseDetails = () => {
                         {/* Video Section */}
                         <div className="col-span-1 md:col-span-3 flex justify-center items-center">
                           {canAccess ? (
-                            <video
-                              src={lesson.videoUrl}
-                              controls
-                              className="w-full md:w-[95%] h-auto max-w-[800px] rounded-md shadow-md"
-                            />
+                            <LessonVideo src={lesson.videoUrl} title={lesson.title} />
                           ) : (
                             <div className="w-full h-[200px] flex items-center justify-center bg-gray-200 text-gray-600 rounded-md shadow-inner text-lg font-semibold">
                               🔒 Enroll to unlock this lesson

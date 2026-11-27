@@ -12,6 +12,7 @@ const CreateExam = () => {
     timeLimit: "",
     numQuestions: "",
     totalMarks: "",
+    price: "0",
     type: "Practice Test",
   });
 
@@ -206,20 +207,36 @@ const CreateExam = () => {
           </div>
         </div>
 
-        {/* Exam Type Dropdown */}
-        <div>
-          <label className="block text-lg font-medium text-gray-700">
-            Select Exam Type
-          </label>
-          <select
-            className="input-field px-2 py-1 outline w-full"
-            name="type"
-            value={examData.type}
-            onChange={handleChange}
-          >
-            <option value="Practice Test">Practice Test</option>
-            <option value="Certification Exam">Certification Exam</option>
-          </select>
+        {/* Exam Type & Price */}
+        <div className="grid grid-cols-2 gap-6">
+          <div>
+            <label className="block text-lg font-medium text-gray-700">
+              Select Exam Type
+            </label>
+            <select
+              className="input-field px-2 py-1 outline w-full"
+              name="type"
+              value={examData.type}
+              onChange={handleChange}
+            >
+              <option value="Practice Test">Practice Test</option>
+              <option value="Certification Exam">Certification Exam</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-lg font-medium text-gray-700">
+              Price (₹, 0 for Free)
+            </label>
+            <input
+              className="input-field px-2 py-1 outline w-full"
+              type="number"
+              min="0"
+              name="price"
+              placeholder="0 for Free, e.g. 299 for Paid"
+              value={examData.price}
+              onChange={handleChange}
+            />
+          </div>
         </div>
 
         {/* Add Questions Section */}

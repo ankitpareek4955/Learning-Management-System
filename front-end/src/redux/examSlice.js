@@ -22,17 +22,15 @@ const getToken = () => {
   return token && isTokenValid(token) ? token.trim() : null;
 };
 
-// ✅ Fetch all exams (Accessible by trainers & examinees)
+// ✅ Fetch all exams (Publicly browsable)
 export const fetchExams = createAsyncThunk(
   "exam/fetchExams",
   async (_, { rejectWithValue }) => {
     try {
       const token = getToken();
-      if (!token) throw new Error("Unauthorized - No token");
-
       const response = await axios.get(`${API_BASE_URL}/all`, {
-        headers: { Authorization: `Bearer ${token}` },
-        withCredentials: true, // Ensures cookies are sent
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        withCredentials: Boolean(token),
       });
 
       return response.data;

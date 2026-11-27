@@ -1,5 +1,6 @@
 const crypto = require("crypto");
 const Course = require("../models/Course");
+const Exam = require("../models/Exam");
 const Payment = require("../models/Payment");
 const User = require("../models/User");
 
@@ -58,21 +59,33 @@ function summarizeDetails(method, details = {}) {
   return "Free Enrollment";
 }
 
-// Create checkout order summary for a course
+async function resolveItem({ courseId, examId }) {
+  if (examId) {
+    const exam = await Exam.findById(examId);
+    return exam ? { itemType: "exam", doc: exam, id: exam._id } : null;
+  }
+  if (courseId) {
+    const course = await Course.findById(courseId);
+    return course ? { itemType: "course", doc: course, id: course._id } : null;
+  }
+  return null;
+}
+
+// Create checkout order summary for a course or exam
 const createOrder = async (req, res) => {
   try {
-    const { courseId } = req.body;
-    const course = await Course.findById(courseId);
-    if (!course) {
-      return res.status(404).json({ success: false, message: "Course not found" });
+    const resolved = await resolveItem(req.body);
+    if (!resolved) {
+      return res.status(404).json({ success: false, message: "Course or test not found" });
     }
 
     return res.status(200).json({
       success: true,
       order: {
-        courseId: course._id,
-        title: course.title,
-        amount: course.price || 0,
+        itemType: resolved.itemType,
+        itemId: resolved.id,
+        title: resolved.doc.title,
+        amount: resolved.doc.price || 0,
         currency: "INR",
         paymentMethods: VALID_METHODS,
       },
@@ -83,28 +96,34 @@ const createOrder = async (req, res) => {
   }
 };
 
-// Process course payment and enroll user
+// Process course or exam payment and enroll user
 const checkoutCourse = async (req, res) => {
   try {
-    const { courseId, paymentMethod, paymentDetails } = req.body;
+    const { courseId, examId, paymentMethod, paymentDetails } = req.body;
     const userId = req.user.id;
 
-    const [course, user] = await Promise.all([
-      Course.findById(courseId),
+    const [resolved, user] = await Promise.all([
+      resolveItem({ courseId, examId }),
       User.findById(userId),
     ]);
 
-    if (!course) {
-      return res.status(404).json({ success: false, message: "Course not found" });
+    if (!resolved) {
+      return res.status(404).json({ success: false, message: "Course or test not found" });
     }
     if (!user) {
       return res.status(404).json({ success: false, message: "User not found" });
     }
-    if (user.enrolledCourses.some((id) => id.toString() === courseId.toString())) {
-      return res.status(400).json({ success: false, message: "Already enrolled in this course" });
+
+    const isExam = resolved.itemType === "exam";
+    const enrolledList = isExam ? user.enrolledExams : user.enrolledCourses;
+    if (enrolledList.some((id) => id.toString() === resolved.id.toString())) {
+      return res.status(400).json({
+        success: false,
+        message: isExam ? "Already enrolled in this test" : "Already enrolled in this course",
+      });
     }
 
-    const amount = Number(course.price) || 0;
+    const amount = Number(resolved.doc.price) || 0;
     const method = amount === 0 ? "free" : paymentMethod;
 
     if (amount > 0) {
@@ -116,7 +135,8 @@ const checkoutCourse = async (req, res) => {
 
     const payment = await Payment.create({
       userId: user._id,
-      courseId: course._id,
+      itemType: resolved.itemType,
+      ...(isExam ? { examId: resolved.id } : { courseId: resolved.id }),
       amount,
       currency: "INR",
       paymentMethod: method,
@@ -125,14 +145,22 @@ const checkoutCourse = async (req, res) => {
       paymentDetails: summarizeDetails(method, paymentDetails),
     });
 
-    user.enrolledCourses.push(course._id);
+    if (isExam) {
+      user.enrolledExams.push(resolved.id);
+    } else {
+      user.enrolledCourses.push(resolved.id);
+    }
     await user.save();
 
     return res.status(200).json({
       success: true,
-      message: amount === 0 ? "Enrolled in free course!" : "Payment successful and course unlocked!",
+      message:
+        amount === 0
+          ? `Enrolled in free ${isExam ? "test" : "course"}!`
+          : `Payment successful and ${isExam ? "test" : "course"} unlocked!`,
       payment,
       enrolledCourses: user.enrolledCourses,
+      enrolledExams: user.enrolledExams,
     });
   } catch (error) {
     console.error("Checkout Error:", error);
@@ -145,6 +173,7 @@ const getMyPayments = async (req, res) => {
   try {
     const payments = await Payment.find({ userId: req.user.id })
       .populate("courseId", "title category thumbnail price")
+      .populate("examId", "title code subject category price type")
       .sort({ createdAt: -1 });
 
     return res.status(200).json({ success: true, payments });
@@ -164,6 +193,7 @@ const getAllPayments = async (req, res) => {
     const payments = await Payment.find()
       .populate("userId", "fullName username email")
       .populate("courseId", "title category price")
+      .populate("examId", "title code subject category price type")
       .sort({ createdAt: -1 });
 
     const totalRevenue = payments

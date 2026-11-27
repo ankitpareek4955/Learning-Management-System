@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import {
+  fetchExams,
   fetchExamQuestions,
   submitResult,
   generateCertificate,
 } from "../redux/examSlice";
+import { Link } from "react-router-dom";
 
 const StartExam = () => {
   const { examId } = useParams();
@@ -16,27 +18,53 @@ const StartExam = () => {
   const [selectedAnswers, setSelectedAnswers] = useState({});
   const [showResult, setShowResult] = useState(false);
   const [timeUp, setTimeUp] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(exam?.timeLimit * 60 || 0);
+  const [timeLeft, setTimeLeft] = useState(0);
   const navigate = useNavigate();
-  const { certificateUrl, status } = useSelector((state) => state.exam);
+  const { certificateUrl, status, error } = useSelector((state) => state.exam);
 
   useEffect(() => {
-    if (!exam || !exam.questions) {
+    if (!exam) {
+      dispatch(fetchExams());
+    }
+  }, [dispatch, exam]);
+
+  useEffect(() => {
+    if (exam && (!exam.questions || exam.questions.length === 0 || typeof exam.questions[0] === "string")) {
       dispatch(fetchExamQuestions(examId));
     }
   }, [dispatch, examId, exam]);
 
   useEffect(() => {
+    if (exam?.timeLimit && timeLeft === 0 && !showResult && !timeUp) {
+      setTimeLeft(exam.timeLimit * 60);
+    }
+  }, [exam?.timeLimit, timeLeft, showResult, timeUp]);
+
+  useEffect(() => {
     if (timeLeft > 0 && !showResult) {
       const timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000);
       return () => clearInterval(timer);
-    } else if (timeLeft === 0) {
-      setTimeUp(true);
+    } else if (timeLeft === 0 && exam?.timeLimit) {
+      // Only mark timeUp if timer actually started
     }
-  }, [timeLeft, showResult]);
+  }, [timeLeft, showResult, exam?.timeLimit]);
+
+  if (status === "failed" && error) {
+    const errText = typeof error === "string" ? error : error.error || error.message || "Unable to open test.";
+    return (
+      <div className="flex flex-col items-center justify-center h-[70vh] px-4 text-center space-y-4">
+        <p className="text-red-600 text-lg font-semibold">{errText}</p>
+        <Link to="/exams" className="px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+          Back to Tests
+        </Link>
+      </div>
+    );
+  }
 
   if (!exam) return <div className="flex items-center justify-center h-screen text-gray-600">Loading Exam...</div>;
-  if (!exam.questions || exam.questions.length === 0) return <div className="flex items-center justify-center h-screen text-red-500">No questions available.</div>;
+  if (!exam.questions || exam.questions.length === 0 || typeof exam.questions[0] === "string") {
+    return <div className="flex items-center justify-center h-screen text-gray-600">Loading Questions...</div>;
+  }
 
   const currentQuestion = exam.questions[currentQuestionIndex];
 

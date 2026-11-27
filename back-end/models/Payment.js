@@ -3,7 +3,9 @@ const mongoose = require("mongoose");
 const paymentSchema = new mongoose.Schema(
   {
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-    courseId: { type: mongoose.Schema.Types.ObjectId, ref: "Course", required: true },
+    itemType: { type: String, enum: ["course", "exam"], default: "course" },
+    courseId: { type: mongoose.Schema.Types.ObjectId, ref: "Course" },
+    examId: { type: mongoose.Schema.Types.ObjectId, ref: "Exam" },
     amount: { type: Number, required: true },
     currency: { type: String, default: "INR" },
     paymentMethod: {

@@ -14,7 +14,11 @@ const PAYMENT_TABS = [
 const BANKS = ["State Bank of India", "HDFC Bank", "ICICI Bank", "Axis Bank", "Kotak Mahindra Bank"];
 const WALLETS = ["Paytm Wallet", "Amazon Pay", "PhonePe Wallet", "Mobikwik"];
 
-const PaymentModal = ({ course, token, isOpen, onClose, onSuccess }) => {
+const PaymentModal = ({ course, item, itemType = "course", token, isOpen, onClose, onSuccess }) => {
+  const targetItem = item || course;
+  const resolvedType = item ? itemType : "course";
+  const isExam = resolvedType === "exam";
+
   const [method, setMethod] = useState("upi");
   const [upiId, setUpiId] = useState("");
   const [cardHolder, setCardHolder] = useState("");
@@ -27,7 +31,7 @@ const PaymentModal = ({ course, token, isOpen, onClose, onSuccess }) => {
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState(null);
 
-  if (!isOpen || !course) return null;
+  if (!isOpen || !targetItem) return null;
 
   const handlePay = async (e) => {
     e.preventDefault();
@@ -43,18 +47,16 @@ const PaymentModal = ({ course, token, isOpen, onClose, onSuccess }) => {
         ? { bankName }
         : { walletProvider };
 
+    const payload = {
+      ...(isExam ? { examId: targetItem._id } : { courseId: targetItem._id }),
+      paymentMethod: method,
+      paymentDetails,
+    };
+
     try {
-      const response = await axios.post(
-        `${API_BASE_URL}/api/payments/checkout`,
-        {
-          courseId: course._id,
-          paymentMethod: method,
-          paymentDetails,
-        },
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        }
-      );
+      const response = await axios.post(`${API_BASE_URL}/api/payments/checkout`, payload, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
       setReceipt(response.data.payment);
       toast.success(response.data.message || "Payment successful!");
@@ -76,8 +78,10 @@ const PaymentModal = ({ course, token, isOpen, onClose, onSuccess }) => {
         {/* Header */}
         <div className="bg-gradient-to-r from-blue-700 to-blue-500 text-white px-6 py-4 flex justify-between items-center">
           <div>
-            <h3 className="text-xl font-bold">Secure Course Checkout</h3>
-            <p className="text-sm text-blue-100 line-clamp-1">{course.title}</p>
+            <h3 className="text-xl font-bold">
+              {isExam ? "Secure Test Checkout" : "Secure Course Checkout"}
+            </h3>
+            <p className="text-sm text-blue-100 line-clamp-1">{targetItem.title}</p>
           </div>
           <button
             type="button"
@@ -96,7 +100,15 @@ const PaymentModal = ({ course, token, isOpen, onClose, onSuccess }) => {
             </div>
             <h4 className="text-2xl font-bold text-gray-900">Payment Successful</h4>
             <p className="text-gray-600">
-              You now have full access to all lessons in <strong>{course.title}</strong>.
+              {isExam ? (
+                <>
+                  You now have access to start <strong>{targetItem.title}</strong>.
+                </>
+              ) : (
+                <>
+                  You now have full access to all lessons in <strong>{targetItem.title}</strong>.
+                </>
+              )}
             </p>
             <div className="bg-gray-50 border rounded-lg p-4 text-left text-sm space-y-1">
               <p><strong>Transaction ID:</strong> {receipt.transactionId}</p>
@@ -117,7 +129,7 @@ const PaymentModal = ({ course, token, isOpen, onClose, onSuccess }) => {
                 onClick={onClose}
                 className="px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 font-semibold"
               >
-                Start Learning
+                {isExam ? "Start Test Now" : "Start Learning"}
               </button>
             </div>
           </div>
@@ -126,7 +138,7 @@ const PaymentModal = ({ course, token, isOpen, onClose, onSuccess }) => {
             {/* Price Summary */}
             <div className="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-lg px-4 py-3">
               <span className="text-sm font-medium text-gray-700">Total Payable</span>
-              <span className="text-2xl font-bold text-blue-700">₹{course.price}</span>
+              <span className="text-2xl font-bold text-blue-700">₹{targetItem.price}</span>
             </div>
 
             {/* Method Selector */}
@@ -292,7 +304,7 @@ const PaymentModal = ({ course, token, isOpen, onClose, onSuccess }) => {
                 disabled={submitting}
                 className="px-6 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 disabled:opacity-60"
               >
-                {submitting ? "Processing..." : `Pay ₹${course.price}`}
+                {submitting ? "Processing..." : `Pay ₹${targetItem.price}`}
               </button>
             </div>
           </form>

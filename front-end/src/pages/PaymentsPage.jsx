@@ -102,7 +102,7 @@ const PaymentsPage = ({ adminMode = false }) => {
               <thead>
                 <tr className="bg-gray-100 text-gray-700 text-sm uppercase">
                   <th className="p-3 border-b">Transaction ID</th>
-                  <th className="p-3 border-b">Course</th>
+                  <th className="p-3 border-b">Item</th>
                   {adminMode && <th className="p-3 border-b">Learner</th>}
                   <th className="p-3 border-b">Method</th>
                   <th className="p-3 border-b">Amount</th>
@@ -115,15 +115,28 @@ const PaymentsPage = ({ adminMode = false }) => {
                   <tr key={payment._id} className="hover:bg-gray-50">
                     <td className="p-3 font-mono text-xs text-gray-700">{payment.transactionId}</td>
                     <td className="p-3">
-                      {payment.courseId?._id ? (
+                      {payment.itemType === "exam" && payment.examId?._id ? (
+                        <Link
+                          to={`/exam/start/${payment.examId._id}`}
+                          className="text-blue-600 hover:underline font-medium"
+                        >
+                          <span className="mr-2 px-1.5 py-0.5 text-xs bg-purple-100 text-purple-700 rounded">
+                            Test
+                          </span>
+                          {payment.examId.title}
+                        </Link>
+                      ) : payment.courseId?._id ? (
                         <Link
                           to={`/CourseDetails/${payment.courseId._id}`}
                           className="text-blue-600 hover:underline font-medium"
                         >
+                          <span className="mr-2 px-1.5 py-0.5 text-xs bg-blue-100 text-blue-700 rounded">
+                            Course
+                          </span>
                           {payment.courseId.title}
                         </Link>
                       ) : (
-                        "Course removed"
+                        "Item removed"
                       )}
                     </td>
                     {adminMode && (

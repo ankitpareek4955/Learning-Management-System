@@ -79,10 +79,7 @@ function Navbar() {
           {/* Desktop Menu */}
           <nav className="hidden md:flex items-center gap-6 text-sm">
             <Link to="/courses" className="hover:text-blue-600 transition-all font-medium">Courses</Link>
-
-            {user && (
-              <Link to="/exams" className="hover:text-blue-600 transition-all font-medium">Exams</Link>
-            )}
+            <Link to="/exams" className="hover:text-blue-600 transition-all font-medium">Tests</Link>
 
             {/* Search Bar */}
             <input
@@ -159,12 +156,9 @@ function Navbar() {
             <Link to="/courses" className="text-lg font-medium hover:text-blue-600" onClick={() => setMenuOpen(false)}>
               Courses
             </Link>
-
-            {user && (
-              <Link to="/exams" className="text-lg font-medium hover:text-blue-600" onClick={() => setMenuOpen(false)}>
-                Exams
-              </Link>
-            )}
+            <Link to="/exams" className="text-lg font-medium hover:text-blue-600" onClick={() => setMenuOpen(false)}>
+              Tests
+            </Link>
 
             <input
               type="text"

@@ -7,6 +7,7 @@ const examSchema = new mongoose.Schema({
   timeLimit: Number,
   numQuestions: Number,
   totalMarks: Number,
+  price: { type: Number, default: 0 },
   type: { type: String, enum: ["Practice Test", "Certification Exam"] },
   questions: [{ type: mongoose.Schema.Types.ObjectId, ref: "Question" }],
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },

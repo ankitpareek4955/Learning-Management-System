@@ -31,16 +31,16 @@ router.put("/update-exam/:examId", protect(["trainer", "admin"]), updateExam);
 // Update Question
 router.put("/update-question/:questionId", protect(["trainer", "admin"]), updateQuestion);
 
-router.get("/all", protect(["trainer", "examinee", "admin", "learner"]), getAllExams);
+router.get("/all", getAllExams);
 
 // ✅ Fetch questions for a specific exam
 router.get("/:examId/questions", protect(["trainer", "examinee", "admin", "learner"]), getExamQuestions);
 
 // ✅ Enroll in an Exam (Learner or Examinee)
-router.post("/enroll/:examId", protect(["learner", "examinee","admin"]), enrollExam);
+router.post("/enroll/:examId", protect(["learner", "examinee", "trainer", "admin"]), enrollExam);
 
 // ✅ Get Enrolled Exams for a Learner or Examinee
-router.get("/enrolledExam", protect(["learner", "examinee","admin"]), getEnrolledExams);
+router.get("/enrolledExam", protect(["learner", "examinee", "trainer", "admin"]), getEnrolledExams);
 
 // ✅ Submit Exam Result
 router.post("/submit-result", protect(["learner", "examinee","trainer","admin"]), submitResult);

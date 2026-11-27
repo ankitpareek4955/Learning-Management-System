@@ -150,22 +150,35 @@ exports.addQuestions = async (req, res) => {
 
 exports.getAllExams = async (req, res) => {
   try {
-    const exams = await Exam.find().populate({
-      path: "questions", // Ensure it fetches related questions
-      model: "Question",
-    });
-
+    const exams = await Exam.find().sort({ _id: -1 });
     res.json(exams);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
+
 exports.getExamQuestions = async (req, res) => {
   try {
     const { examId } = req.params;
 
     const exam = await Exam.findById(examId).populate("questions");
     if (!exam) return res.status(404).json({ error: "Exam not found" });
+
+    if (
+      (Number(exam.price) || 0) > 0 &&
+      req.user.role !== "admin" &&
+      req.user.role !== "trainer"
+    ) {
+      const user = await User.findById(req.user.id).select("enrolledExams");
+      const hasAccess = user?.enrolledExams?.some(
+        (id) => id.toString() === examId.toString()
+      );
+      if (!hasAccess) {
+        return res
+          .status(403)
+          .json({ error: "Please complete payment to unlock this test." });
+      }
+    }
 
     res.json(exam.questions);
   } catch (err) {
@@ -320,9 +333,16 @@ exports.enrollExam = async (req, res) => {
       return res.status(404).json({ success: false, message: "User not found" });
     }
 
-    // ✅ Check if user is a learner or examinee (Fixed Condition)
-    if (user.role !== "learner" && user.role !== "examinee") {
-      return res.status(403).json({ success: false, message: "Only learners and examinees can enroll in exams" });
+    // ✅ Check if user is allowed to enroll
+    if (!["learner", "examinee", "trainer", "admin"].includes(user.role)) {
+      return res.status(403).json({ success: false, message: "Only registered users can enroll in exams" });
+    }
+
+    if ((Number(exam.price) || 0) > 0) {
+      return res.status(402).json({
+        success: false,
+        message: "This is a paid test. Please complete checkout to unlock it.",
+      });
     }
 
     // ✅ Check if already enrolled
@@ -353,8 +373,8 @@ exports.getEnrolledExams = async (req, res) => {
     const user = await User.findById(userId)
       .populate({
         path: "enrolledExams",
-        select: "title description category trainer",
-        populate: { path: "trainer", select: "fullName" } // Fetch trainer details
+        select: "title code subject category price type createdBy",
+        populate: { path: "createdBy", select: "fullName" }
       })
       .select("fullName enrolledExams");
 

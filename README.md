@@ -1,43 +1,43 @@
-<h1 align="center">🎓 LMS - Learning Management System</h1>
+<h1 align="center">🎓 PareekHub - Learning Management System</h1>
 
-A full-featured Learning Management System (LMS) web application built with the **MERN stack** (MongoDB, Express, React, Node.js). Users can browse, enroll in courses, track their progress, and make payments. Admins can manage courses, users, and track enrollments.
+A full-featured Learning Management System (LMS) web application built with the **MERN stack** (MongoDB, Express, React, Node.js). Users can browse and enroll in video courses, take free practice tests and paid certification exams, complete checkout with multiple payment options, and view receipts. Admins and trainers can manage courses, tests, users, and platform revenue.
 
-### Preview
+## 🌐 Live Links
 
-Here are some screenshots of the Learning Management System:
+| Resource | URL |
+| :--- | :--- |
+| **Live App (Vercel)** | [https://front-end-rosy-sigma.vercel.app](https://front-end-rosy-sigma.vercel.app) |
+| **Courses Catalog** | [https://front-end-rosy-sigma.vercel.app/courses](https://front-end-rosy-sigma.vercel.app/courses) |
+| **Free & Paid Tests** | [https://front-end-rosy-sigma.vercel.app/exams](https://front-end-rosy-sigma.vercel.app/exams) |
+| **Payment History** | [https://front-end-rosy-sigma.vercel.app/payments](https://front-end-rosy-sigma.vercel.app/payments) |
+| **Backend API (Render)** | [https://learning-management-system-0027.onrender.com](https://learning-management-system-0027.onrender.com) |
+| **GitHub Repository** | [https://github.com/ankitpareek4955/Learning-Management-System](https://github.com/ankitpareek4955/Learning-Management-System) |
 
-![Image](https://github.com/user-attachments/assets/5c482ee5-c8be-4796-83f0-e72d8235942f)
+> **Note:** The Render free-tier backend may take ~30–50 seconds to wake up on the first request after inactivity.
 
-![Image](https://github.com/user-attachments/assets/ea83184c-e190-451a-9c06-69a0ae1c2dfd)
+## ✨ Features
 
-![Image](https://github.com/user-attachments/assets/76c764cb-f8f0-457b-a355-0e1de9d86a9a)
-
-![Image](https://github.com/user-attachments/assets/66876e27-6155-4458-8cf9-d1e905983aca)
-
-## Features
-
-- User Authentication (Register/Login)
-- Browse and Enroll in Courses
-- Course Progress Tracking
-- Admin Dashboard for Managing Courses & Users
-- Upload Videos, Course Content
-- Role-based Access Control
+- User Authentication & Role-Based Access Control (Learner, Trainer, Examinee, Admin)
+- Browse, Search, Filter & Enroll in Courses (Free & Paid)
+- Embedded YouTube & Direct Video Lesson Playback
+- Free Practice Tests & Paid Certification Exams with Timer, Scoring & Certificates
+- Multi-Option Checkout (**UPI**, **Credit/Debit Card**, **Net Banking**, **Wallets**) & Transaction Receipts
+- Admin Dashboard for Managing Users, Courses, Exams, and Revenue (`/admin/payments`)
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-- React.js
+- React 18 & Vite
 - Redux Toolkit
 - React Router
-- Tailwind CSS or Bootstrap
+- Tailwind CSS & Framer Motion
 
 ### Backend
-- Node.js
-- Express.js
-- MongoDB (Mongoose)
-- JWT for Auth
+- Node.js & Express.js
+- MongoDB Atlas (Mongoose)
+- JWT Authentication & Bcrypt
 
-## 🛠️ Installation
+## 🛠️ Local Installation
 
 ### 1. Clone the Repository
 
@@ -46,21 +46,24 @@ git clone https://github.com/ankitpareek4955/Learning-Management-System.git
 cd Learning-Management-System
 ```
 
-### 2. Configure & Run Backend
+### 2. Configure, Seed & Run Backend
+
 ```bash
 cd back-end
 cp .env.example .env
 # Set MONGO_URI, JWT_SECRET, CLIENT_URL (and optional Cloudinary / Brevo SMTP keys)
 npm install
+node seedCourses.js   # Optional: seed 8 YouTube courses
+node seedExams.js     # Optional: seed 3 free + 3 paid tests
 npm start
 ```
 
 ### 3. Configure & Run Frontend
+
 ```bash
 cd ../front-end
 cp .env.example .env
-# Set VITE_API_URL (e.g. http://localhost:5000 locally or your Render backend URL)
+# Set VITE_API_URL (e.g. http://localhost:5000 locally or https://learning-management-system-0027.onrender.com)
 npm install
 npm run dev
 ```
-

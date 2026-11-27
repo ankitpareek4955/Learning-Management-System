@@ -34,7 +34,7 @@ const faqs = [
       "Currently password resets are handled from your Profile page while logged in. If you're locked out, reach out via the Contact page and we'll help you regain access.",
   },
   {
-    question: "Is DevDojo free to use?",
+    question: "Is PareekHub free to use?",
     answer:
       "Course pricing is set individually by each trainer. Some courses are free, others are paid — you'll always see the price clearly on the course page before enrolling.",
   },

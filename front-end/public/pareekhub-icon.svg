@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#phGrad)" />
+  <path d="M18 16h18c8.5 0 14 4.8 14 12.2S44.5 40.4 36 40.4H26V48h-8V16zm8 7v10.4h9.5c4.2 0 6.5-2 6.5-5.2s-2.3-5.2-6.5-5.2H26z" fill="#ffffff" />
+</svg>

@@ -176,7 +176,9 @@ const ContactPage = () => {
           {/* Email */}
           <div className="bg-white p-6 rounded-lg shadow-md">
             <h3 className="text-xl font-bold text-gray-800 mb-2">Email</h3>
-            <p className="text-gray-600">info@devdojo.com</p>
+            <a href="mailto:info@pareekhub.com" className="text-blue-600 hover:underline">
+              info@pareekhub.com
+            </a>
           </div>
         </div>
       </motion.section>
@@ -206,7 +208,7 @@ const ContactPage = () => {
         variants={itemVariants}
       >
         <p className="text-gray-600">
-          &copy; {new Date().getFullYear()} DevDojo. All rights reserved.
+          &copy; {new Date().getFullYear()} PareekHub. All rights reserved.
         </p>
       </motion.footer>
     </motion.div>

@@ -5,7 +5,7 @@ import { logoutUser } from "../redux/authSlice";
 import Register from "../pages/Register";
 import Login from "../pages/Login";
 import { FaShoppingCart, FaBars, FaTimes } from "react-icons/fa";
-import devdojo from "../assets/DevDojo.png";
+import PareekHubLogo from "./PareekHubLogo";
 import { fetchCurrentUser } from "../redux/userSlice";
 import userImage from "/user.png";
 import { toast } from "react-toastify";
@@ -68,7 +68,7 @@ function Navbar() {
         <div className="flex justify-between items-center px-6 md:px-10 py-3 text-gray-800">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <img className="w-28" src={devdojo} alt="Logo" />
+            <PareekHubLogo variant="dark" size="sm" />
           </Link>
 
           {/* Mobile Menu Icon */}

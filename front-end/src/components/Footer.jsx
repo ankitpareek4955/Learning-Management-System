@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedin, FaYoutube, FaGlobe } from "react-icons/fa";
-import devdojo from "../assets/DevDojo.png";
+import PareekHubLogo from "./PareekHubLogo";
 
 function Footer() {
   return (
@@ -11,7 +11,7 @@ function Footer() {
         {/* Logo & Description */}
         <div className="flex flex-col items-center md:items-start">
           <Link to="/" className="logo">
-            <img className="w-40" src={devdojo} alt="Logo" />
+            <PareekHubLogo variant="light" size="md" />
           </Link>
           <p className="text-sm mt-3 text-gray-400 text-center md:text-left">
             Empowering learners with quality education anytime, anywhere.
@@ -99,7 +99,7 @@ function Footer() {
 
       {/* Copyright */}
       <div className="text-center text-sm mt-8 border-t border-gray-700 pt-4">
-        &copy; {new Date().getFullYear()} <span className="text-blue-400 font-semibold">DevDojo</span>. All rights reserved.
+        &copy; {new Date().getFullYear()} <span className="text-blue-400 font-semibold">PareekHub</span>. All rights reserved.
       </div>
     </footer>
   );

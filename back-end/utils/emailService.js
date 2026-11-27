@@ -25,7 +25,7 @@ const sendEmail = async ({ to, subject, html }) => {
     }
 
     await transporter.sendMail({
-        from: `"DevDojo" <${process.env.EMAIL_FROM || process.env.BREVO_SMTP_USER}>`,
+        from: `"PareekHub" <${process.env.EMAIL_FROM || process.env.BREVO_SMTP_USER}>`,
         to,
         subject,
         html,
@@ -35,11 +35,11 @@ const sendEmail = async ({ to, subject, html }) => {
 const sendPasswordResetEmail = async (toEmail, resetUrl) => {
     await sendEmail({
         to: toEmail,
-        subject: "Reset your DevDojo password",
+        subject: "Reset your PareekHub password",
         html: `
             <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto;">
                 <h2 style="color:#1d4ed8;">Reset your password</h2>
-                <p>We received a request to reset your DevDojo account password. Click the button below to choose a new one. This link expires in 1 hour.</p>
+                <p>We received a request to reset your PareekHub account password. Click the button below to choose a new one. This link expires in 1 hour.</p>
                 <p style="text-align:center; margin: 24px 0;">
                     <a href="${resetUrl}" style="background:#2563eb;color:#ffffff;padding:12px 24px;border-radius:6px;text-decoration:none;display:inline-block;">
                         Reset Password

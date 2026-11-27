@@ -529,9 +529,9 @@ exports.generateCertificate = async (req, res) => {
     doc.rect(20, 20, doc.page.width - 40, doc.page.height - 40).stroke("#000");
 
     // Header
-    doc.fontSize(26).text("Certificate of Achievement", { align: "center", underline: true });
+    doc.fontSize(16).fillColor("#1d4ed8").text("PareekHub", 36, 32);
+    doc.fillColor("#000000").fontSize(26).text("Certificate of Achievement", { align: "center", underline: true });
     doc.moveDown();
-    doc.image(path.join(__dirname, "../public/images/DevDojoLogo.png"), 20, 20, { width: 100 });
     // Recipient name
     doc.moveDown();
     doc.fontSize(18).text("This is awarded to", { align: "center" });

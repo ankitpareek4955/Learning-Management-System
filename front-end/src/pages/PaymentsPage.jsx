@@ -46,7 +46,7 @@ const PaymentsPage = ({ adminMode = false }) => {
             </h1>
             <p className="text-gray-600 text-sm mt-1">
               {adminMode
-                ? "Track all course checkouts and transaction statuses across DevDojo."
+                ? "Track all course checkouts and transaction statuses across PareekHub."
                 : "View your course enrollment receipts and transaction IDs."}
             </p>
           </div>

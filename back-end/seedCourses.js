@@ -395,13 +395,13 @@ const COURSES_DATA = [
 async function seedCourses() {
   await connectDB();
 
-  let trainer = await User.findOne({ email: "instructor@devdojo.academy" });
+  let trainer = await User.findOne({ email: "instructor@pareekhub.academy" });
   if (!trainer) {
-    const hashedPassword = await bcrypt.hash("DevDojo@2026!", 10);
+    const hashedPassword = await bcrypt.hash("PareekHub@2026!", 10);
     trainer = await User.create({
-      fullName: "DevDojo Curated Faculty",
-      username: "devdojo_faculty",
-      email: "instructor@devdojo.academy",
+      fullName: "PareekHub Curated Faculty",
+      username: "pareekhub_faculty",
+      email: "instructor@pareekhub.academy",
       password: hashedPassword,
       role: "trainer",
       professionalTitle: "Senior Software Engineering Faculty",

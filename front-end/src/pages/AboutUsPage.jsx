@@ -60,7 +60,7 @@ const AboutUsPage = () => {
       >
         <h2 className="text-3xl font-semibold mb-4 text-gray-800">Our Mission</h2>
         <p className="text-gray-700 leading-relaxed mb-6">
-          At DevDojo, our mission is to provide a seamless and engaging learning experience for students, educators, and professionals. We aim to make education accessible, interactive, and effective for everyone.
+          At PareekHub, our mission is to provide a seamless and engaging learning experience for students, educators, and professionals. We aim to make education accessible, interactive, and effective for everyone.
         </p>
         <Link
           to="/courses"
@@ -141,7 +141,7 @@ const AboutUsPage = () => {
         variants={itemVariants}
       >
         <p className="text-gray-600">
-          &copy; {new Date().getFullYear()} DevDojo. All rights reserved.
+          &copy; {new Date().getFullYear()} PareekHub. All rights reserved.
         </p>
       </motion.footer>
     </motion.div>

@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import "./App.css";
-import DevDojoLogo from "./assets/DevDojoLogo.png"; // Ensure correct path
+import PareekHubLogo from "./components/PareekHubLogo.jsx";
 import EditExam from "./pages/EditExam.jsx";
 import AdminExamList from "./pages/AdminExamList.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -39,7 +39,9 @@ const PaymentsPage = lazy(() => import("./pages/PaymentsPage.jsx"));
 // Full-Page Loading Screen
 const LoadingScreen = () => (
   <div className="loading-container">
-    <img src={DevDojoLogo} alt="Loading..." className="loading-logo" />
+    <div className="animate-pulse">
+      <PareekHubLogo variant="dark" size="lg" />
+    </div>
   </div>
 );
 

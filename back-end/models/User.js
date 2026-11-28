@@ -11,6 +11,8 @@ const UserSchema = new mongoose.Schema({
 
     // Common fields
     phoneNumber: { type: String },
+    isEmailVerified: { type: Boolean, default: false },
+    isPhoneVerified: { type: Boolean, default: false },
     gender: { type: String, enum: ["Male", "Female", "Other"] },
     dateOfBirth: { type: Date },
     address: {

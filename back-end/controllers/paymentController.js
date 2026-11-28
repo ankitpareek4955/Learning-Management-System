@@ -6,8 +6,35 @@ const User = require("../models/User");
 
 const VALID_METHODS = ["upi", "card", "netbanking", "wallet"];
 
+const COUPONS = {
+  PAREEK10: { discountPercent: 10, label: "10% PareekHub Special" },
+  WELCOME20: { discountPercent: 20, label: "20% Welcome Discount" },
+  STUDENT50: { discountPercent: 50, label: "50% Student Scholarship" },
+};
+
 function generateTransactionId() {
   return `TXN_${Date.now()}_${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+}
+
+function calculatePricing(baseAmount, rawCoupon = "") {
+  const originalAmount = Math.max(0, Number(baseAmount) || 0);
+  const code = String(rawCoupon || "").trim().toUpperCase();
+  if (!code || originalAmount === 0) {
+    return { originalAmount, discountAmount: 0, finalAmount: originalAmount, couponCode: "" };
+  }
+  const coupon = COUPONS[code];
+  if (!coupon) {
+    return { error: "Invalid coupon code. Try PAREEK10, WELCOME20, or STUDENT50." };
+  }
+  const discountAmount = Math.round((originalAmount * coupon.discountPercent) / 100);
+  const finalAmount = Math.max(1, originalAmount - discountAmount);
+  return {
+    originalAmount,
+    discountAmount,
+    finalAmount,
+    couponCode: code,
+    label: coupon.label,
+  };
 }
 
 function validatePaymentInput(method, details = {}) {
@@ -18,7 +45,7 @@ function validatePaymentInput(method, details = {}) {
   if (method === "upi") {
     const upiId = (details.upiId || "").trim();
     if (!/^[\w.-]{2,}@[a-zA-Z]{2,}$/.test(upiId)) {
-      return "Please enter a valid UPI ID (e.g. yourname@upi).";
+      return "Please enter a valid UPI ID (e.g. yourname@okaxis).";
     }
     return null;
   }
@@ -71,6 +98,30 @@ async function resolveItem({ courseId, examId }) {
   return null;
 }
 
+// Validate a promo coupon for checkout preview
+const applyCoupon = async (req, res) => {
+  try {
+    const { courseId, examId, couponCode } = req.body;
+    const resolved = await resolveItem({ courseId, examId });
+    if (!resolved) {
+      return res.status(404).json({ success: false, message: "Course or test not found" });
+    }
+
+    const pricing = calculatePricing(resolved.doc.price || 0, couponCode);
+    if (pricing.error) {
+      return res.status(400).json({ success: false, message: pricing.error });
+    }
+
+    return res.status(200).json({
+      success: true,
+      ...pricing,
+      message: pricing.couponCode ? `Applied ${pricing.couponCode} (${pricing.label})` : "No coupon applied",
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 // Create checkout order summary for a course or exam
 const createOrder = async (req, res) => {
   try {
@@ -99,7 +150,7 @@ const createOrder = async (req, res) => {
 // Process course or exam payment and enroll user
 const checkoutCourse = async (req, res) => {
   try {
-    const { courseId, examId, paymentMethod, paymentDetails } = req.body;
+    const { courseId, examId, paymentMethod, paymentDetails, couponCode } = req.body;
     const userId = req.user.id;
 
     const [resolved, user] = await Promise.all([
@@ -123,7 +174,12 @@ const checkoutCourse = async (req, res) => {
       });
     }
 
-    const amount = Number(resolved.doc.price) || 0;
+    const pricing = calculatePricing(resolved.doc.price || 0, couponCode);
+    if (pricing.error) {
+      return res.status(400).json({ success: false, message: pricing.error });
+    }
+
+    const amount = pricing.finalAmount;
     const method = amount === 0 ? "free" : paymentMethod;
 
     if (amount > 0) {
@@ -138,6 +194,9 @@ const checkoutCourse = async (req, res) => {
       itemType: resolved.itemType,
       ...(isExam ? { examId: resolved.id } : { courseId: resolved.id }),
       amount,
+      originalAmount: pricing.originalAmount,
+      discountAmount: pricing.discountAmount,
+      couponCode: pricing.couponCode,
       currency: "INR",
       paymentMethod: method,
       paymentStatus: "successful",
@@ -213,6 +272,7 @@ const getAllPayments = async (req, res) => {
 };
 
 module.exports = {
+  applyCoupon,
   createOrder,
   checkoutCourse,
   getMyPayments,

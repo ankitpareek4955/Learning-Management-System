@@ -16,6 +16,20 @@ function Footer() {
           <p className="text-sm mt-3 text-gray-400 text-center md:text-left">
             Empowering learners with quality education anytime, anywhere.
           </p>
+          <div className="mt-3 text-xs text-gray-400 space-y-1 text-center md:text-left">
+            <p>
+              📞{" "}
+              <a href="tel:+917023350404" className="hover:text-blue-400 underline">
+                +91 7023350404
+              </a>
+            </p>
+            <p>
+              ✉️{" "}
+              <a href="mailto:ankitpareek2005@gmail.com" className="hover:text-blue-400 underline">
+                ankitpareek2005@gmail.com
+              </a>
+            </p>
+          </div>
         </div>
 
         {/* Navigation Links */}

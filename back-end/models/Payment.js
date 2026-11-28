@@ -7,6 +7,9 @@ const paymentSchema = new mongoose.Schema(
     courseId: { type: mongoose.Schema.Types.ObjectId, ref: "Course" },
     examId: { type: mongoose.Schema.Types.ObjectId, ref: "Exam" },
     amount: { type: Number, required: true },
+    originalAmount: { type: Number },
+    discountAmount: { type: Number, default: 0 },
+    couponCode: { type: String, default: "" },
     currency: { type: String, default: "INR" },
     paymentMethod: {
       type: String,

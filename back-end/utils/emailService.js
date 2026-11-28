@@ -52,4 +52,24 @@ const sendPasswordResetEmail = async (toEmail, resetUrl) => {
     });
 };
 
-module.exports = { sendEmail, sendPasswordResetEmail };
+const sendOtpEmail = async (toEmail, otp, purpose = "verification") => {
+    const label = purpose === "login" ? "sign in to" : "verify your email on";
+    await sendEmail({
+        to: toEmail,
+        subject: `Your PareekHub OTP Code: ${otp}`,
+        html: `
+            <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto;">
+                <h2 style="color:#1d4ed8;">PareekHub Verification Code</h2>
+                <p>Use the following 6-digit OTP to ${label} PareekHub. It expires in 10 minutes.</p>
+                <div style="text-align:center; margin: 24px 0;">
+                    <span style="font-size:28px;font-weight:bold;letter-spacing:6px;background:#eff6ff;color:#1d4ed8;padding:12px 24px;border-radius:8px;border:1px solid #bfdbfe;display:inline-block;">
+                        ${otp}
+                    </span>
+                </div>
+                <p style="color:#6b7280;font-size:12px;">If you did not request this OTP, you can safely ignore this email.</p>
+            </div>
+        `,
+    });
+};
+
+module.exports = { sendEmail, sendPasswordResetEmail, sendOtpEmail };

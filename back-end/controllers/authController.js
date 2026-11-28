@@ -147,7 +147,7 @@ const sendOtp = async (req, res) => {
         );
 
         let deliveredViaProvider = false;
-        if (channel === "email" && process.env.BREVO_SMTP_USER && process.env.BREVO_SMTP_KEY) {
+        if (channel === "email" && process.env.BREVO_API_KEY && process.env.EMAIL_FROM) {
             try {
                 await sendOtpEmail(normalized, otp, purpose);
                 deliveredViaProvider = true;

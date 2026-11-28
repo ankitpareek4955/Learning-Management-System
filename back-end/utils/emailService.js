@@ -1,35 +1,39 @@
-const nodemailer = require("nodemailer");
 require("dotenv").config();
 
-// Uses Brevo (formerly Sendinblue) SMTP relay. In your .env set:
-//   BREVO_SMTP_USER=your Brevo login email (from Brevo dashboard > SMTP & API > SMTP)
-//   BREVO_SMTP_KEY=your Brevo SMTP key (NOT your Brevo account password — a separate generated key)
+// Uses Brevo HTTP Transactional Email API (port 443 HTTPS, avoids SMTP port 587 blocks on Render free tier).
+// In your .env / Render Environment set:
+//   BREVO_API_KEY=your Brevo API v3 key (xkeysib-...)
 //   EMAIL_FROM=an email address verified as a sender in Brevo (Senders, Domains & Dedicated IPs)
-const transporter = nodemailer.createTransport({
-    host: "smtp-relay.brevo.com",
-    port: 587,
-    secure: false, // Brevo uses STARTTLS on 587, not implicit TLS
-    auth: {
-        user: process.env.BREVO_SMTP_USER,
-        pass: process.env.BREVO_SMTP_KEY,
-    },
-});
-
-// Generic sender, reused by password reset (and anything else later).
 const sendEmail = async ({ to, subject, html }) => {
-    if (!process.env.BREVO_SMTP_USER || !process.env.BREVO_SMTP_KEY) {
+    const apiKey = process.env.BREVO_API_KEY;
+    const senderEmail = process.env.EMAIL_FROM;
+
+    if (!apiKey || !senderEmail) {
         console.error(
-            "BREVO_SMTP_USER / BREVO_SMTP_KEY not set in .env — cannot send email. See utils/emailService.js for setup."
+            "BREVO_API_KEY / EMAIL_FROM not set in .env — cannot send email. See utils/emailService.js for setup."
         );
         throw new Error("Email service is not configured.");
     }
 
-    await transporter.sendMail({
-        from: `"PareekHub" <${process.env.EMAIL_FROM || process.env.BREVO_SMTP_USER}>`,
-        to,
-        subject,
-        html,
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+            "api-key": apiKey,
+            "Content-Type": "application/json",
+            Accept: "application/json",
+        },
+        body: JSON.stringify({
+            sender: { name: "PareekHub", email: senderEmail },
+            to: [{ email: to }],
+            subject,
+            htmlContent: html,
+        }),
     });
+
+    if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(`Brevo API error (${response.status}): ${errText}`);
+    }
 };
 
 const sendPasswordResetEmail = async (toEmail, resetUrl) => {
